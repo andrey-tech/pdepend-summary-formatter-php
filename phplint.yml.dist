@@ -1,7 +1,7 @@
 path: ./
 warning: true
-no-cache: true
-extensions:
-    - php
+cache-adapter: never
+cache-dir: var/phplint
 exclude:
     - vendor
+    - var

@@ -49,15 +49,15 @@ final class ProjectMiMetrics
         $this->min = min($this->miList);
         $this->max = max($this->miList);
 
-        $this->calculateAverage();
+        $this->calculateAverage(array_sum($this->miList));
         $this->calculateMedian();
 
         $this->miList = [];
     }
 
-    public function calculateAverage(): void
+    private function calculateAverage(float $sum): void
     {
-        $this->avg = array_sum($this->miList) / (float) $this->total;
+        $this->avg = $sum / (float) $this->total;
 
         $variance = array_reduce(
             $this->miList,

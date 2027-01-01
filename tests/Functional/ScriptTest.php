@@ -106,6 +106,22 @@ final class ScriptTest extends TestCase
         self::assertStringContainsString('| getId | 80 | 1 | 1 | - | 2 | 1 |', $output);
     }
 
+    public function testProjectWithoutMethodsShowsDashesForMaintainability(): void
+    {
+        $process = $this->runProcess([
+            '--no-color',
+            sprintf('--config-file=%s', (string) realpath(self::CONFIG_FILE)),
+            $this->getDataFileAbsolutePath('summary-empty.xml')
+        ]);
+
+        self::assertSame(0, $process->getExitCode());
+        self::assertEmpty($process->getErrorOutput());
+        self::assertStringContainsString(
+            '| 2026-03-29T11:20:16 | - | - | - | - | - | 0 | 0 |',
+            (string) preg_replace('/ +/', ' ', $process->getOutput())
+        );
+    }
+
     /**
      * @param list<string> $options
      */

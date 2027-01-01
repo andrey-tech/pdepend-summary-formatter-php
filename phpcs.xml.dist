@@ -35,7 +35,12 @@
     <!-- Forbid dump functions  -->
     <rule ref="Generic.PHP.ForbiddenFunctions">
         <properties>
-            <property name="forbiddenFunctions" type="array" value="dump=>NULL,var_dump=>NULL,die=>NULL,exit=>NUll"/>
+            <property name="forbiddenFunctions" type="array">
+                <element key="dump" value="null"/>
+                <element key="var_dump" value="null"/>
+                <element key="die" value="null"/>
+                <element key="exit" value="null"/>
+            </property>
         </properties>
     </rule>
 

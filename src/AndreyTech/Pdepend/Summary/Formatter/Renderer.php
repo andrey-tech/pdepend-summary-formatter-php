@@ -171,16 +171,16 @@ final class Renderer
         $mi = $projectMetrics->projectMiMetrics;
 
         if (0 === $mi->total) {
-            $miMin = $miAvg = $miMax = $miStd = $miMedian = '-';
-        } else {
-            $miMin = $this->colorizer->colorizeMethodMetric('mi', round($mi->min));
-            $miAvg = $this->colorizer->colorizeMethodMetric('mi', round($mi->avg));
-            $miMax = $this->colorizer->colorizeMethodMetric('mi', round($mi->max));
-            $miStd = $this->colorizer->colorizeMethodMetric('', round($mi->std));
-            $miMedian = $this->colorizer->colorizeMethodMetric('mi', round($mi->median));
+            return ['-', '-', '-', '-', '-'];
         }
 
-        return [ $miMin, $miAvg, $miMax, $miStd, $miMedian ];
+        return [
+            $this->colorizer->colorizeMethodMetric('mi', round($mi->min)),
+            $this->colorizer->colorizeMethodMetric('mi', round($mi->avg)),
+            $this->colorizer->colorizeMethodMetric('mi', round($mi->max)),
+            $this->colorizer->colorizeMethodMetric('', round($mi->std)),
+            $this->colorizer->colorizeMethodMetric('mi', round($mi->median)),
+        ];
     }
 
     private function buildTitle(OutputInterface $output, string $file): void

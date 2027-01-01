@@ -94,12 +94,8 @@ final class Colorizer
     {
         $values = explode('+', $tagValues);
 
-        $tags = [];
-
-        if (isset($values[0])) {
-            $tags[] = sprintf('fg=%s', $values[0]);
-            $this->updateFgTagStats($values[0]);
-        }
+        $tags = [sprintf('fg=%s', $values[0])];
+        $this->updateFgTagStats($values[0]);
 
         if (isset($values[1])) {
             $tags[] = sprintf('options=%s', $values[1]);
@@ -121,10 +117,10 @@ final class Colorizer
     {
         /**
          * @var array{
-         *     colorizer: array{
-         *         metrics: array{
-         *             class: array<string, array<string, list<int|float|null>>>,
-         *             method: array<string, array<string, list<int|float|null>>>
+         *     colorizer?: array{
+         *         metrics?: array{
+         *             class?: array<string, array<string, list<int|float|null>>>,
+         *             method?: array<string, array<string, list<int|float|null>>>
          *         }
          *     }
          * } $config

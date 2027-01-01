@@ -20,6 +20,7 @@ use Symfony\Component\Console\Output\ConsoleOutput;
 use Symfony\Component\Yaml\Yaml;
 
 use function copy;
+use function file_exists;
 use function getcwd;
 use function is_file;
 use function is_readable;
@@ -185,7 +186,10 @@ final class Config
         $defaultConfigFile = $this->buildFullFileName(self::CONFIG_DIR, self::CONFIG_FILE_DIST);
         $targetConfigFile = $this->buildFullFileName($cwd, self::CONFIG_FILE_DIST);
 
-        if (!@copy($defaultConfigFile, $targetConfigFile)) {
+        $invalidTarget = file_exists($targetConfigFile)
+            && (!is_file($targetConfigFile) || !is_writable($targetConfigFile));
+
+        if ($invalidTarget || !copy($defaultConfigFile, $targetConfigFile)) {
             throw new RuntimeException(
                 sprintf('Can not create default config file "%s".', $targetConfigFile)
             );

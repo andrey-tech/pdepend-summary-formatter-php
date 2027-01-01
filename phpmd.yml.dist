@@ -1,0 +1,53 @@
+name: 'PDepend Summary Formatter ruleset'
+description: 'PDepend Summary Formatter ruleset'
+
+cache: true
+cache-file: ./var/cache/phpmd.php
+
+exclude-pattern:
+  - '*src/Migrations/*'
+  - '*tests/*'
+
+rules:
+  - ref: rulesets/codesize.xml
+    exclude:
+      - ExcessiveParameterList
+      - TooManyFields
+
+  - ref: rulesets/codesize.xml/ExcessiveParameterList
+    properties:
+      maximum: 17
+
+  - ref: rulesets/codesize.xml/TooManyFields
+    properties:
+      maximum: 17
+
+  - ref: rulesets/cleancode.xml
+    exclude:
+      - StaticAccess
+
+  - ref: rulesets/controversial.xml
+
+  - ref: rulesets/design.xml
+    exclude:
+      - CouplingBetweenObjects
+
+  - ref: rulesets/design.xml/CouplingBetweenObjects
+    properties:
+      maximum: 15
+
+  - ref: rulesets/naming.xml
+    exclude:
+      - ShortVariable
+      - LongVariable
+
+  - ref: rulesets/naming.xml/ShortVariable
+    properties:
+      minimum: 2
+      exceptions: 'i,e,I'
+
+  - ref: rulesets/naming.xml/LongVariable
+    properties:
+      maximum: 25
+
+  - ref: rulesets/unusedcode.xml

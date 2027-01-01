@@ -27,9 +27,8 @@ in console for development and in CI/CD pipeline.
 <a id="installation"></a>
 ## Installation
 
-Pdepend Summary Formatter tool requires **PHP >= 7.4**, 
-latest version of [PHP Depend](https://github.com/pdepend/pdepend) 
-and [Composer](https://getcomposer.org/).
+Pdepend Summary Formatter requires **PHP ^8.1**, the SimpleXML extension,
+[PHP Depend](https://github.com/pdepend/pdepend) and [Composer](https://getcomposer.org/).
 
 ```shell
 composer require --dev pdepend/pdepend
