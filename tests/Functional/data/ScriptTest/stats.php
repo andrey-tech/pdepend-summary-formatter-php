@@ -1,10 +1,8 @@
 <?php
 
-/**
- * @author    andrey-tech
- * @copyright 2027 andrey-tech
- * @link      https://github.com/andrey-tech/
- * @license   MIT
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2023-2027 andrey-tech <https://github.com/andrey-tech/>
+ * SPDX-License-Identifier: MIT
  */
 
 declare(strict_types=1);
