@@ -71,6 +71,15 @@ colorizer:
         yellow+bold: [ 8, 10 ]
         red+bold: [ 11, null ]
 
+      # Cognitive Complexity
+      # https://www.sonarsource.com/docs/CognitiveComplexity.pdf
+      # https://rules.sonarsource.com/php/RSPEC-3776/
+      # https://github.com/andrey-tech/pdepend-cognitive-complexity-php
+      cogc:
+        green: [ 0, 11 ]
+        yellow+bold: [ 12, 15 ]
+        red+bold: [ 16, null ]
+
       # https://phpmd.org/rules/codesize.html#npathcomplexity
       # https://modess.io/npath-complexity-cyclomatic-complexity-explained/
       npath:

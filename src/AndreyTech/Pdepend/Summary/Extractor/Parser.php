@@ -188,7 +188,8 @@ final class Parser
             $this->getFloatAttr($method, 'hl'),
             $this->getIntAttr($method, 'hnd'),
             $this->getIntAttr($method, 'hnt'),
-            $this->calculateCRAP($ccn2)
+            $this->calculateCRAP($ccn2),
+            isset($method['cogc']) ? $this->getIntAttr($method, 'cogc') : null
         );
     }
 

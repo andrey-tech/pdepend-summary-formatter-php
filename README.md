@@ -87,18 +87,18 @@ FILE: /app/src/AndreyTech/Pdepend/Summary/Formatter/Colorizer.php
 +---------------------------+-----+-----+-----+-----+-----+-----+------+-----+------+
 | Colorizer                 | 15  | 0   | 117 | 4   | 8   | 4   | 3    | 0   | 0    |
 +---------------------------+-----+-----+-----+-----+-----+-----+------+-----+------+
-+---------------------------+----+-----+------+-------+-------+-----+------+----+-----+------+-----+----+-----+-----+-----+
-| METHOD                    | mi | ccn | ccn2 | crap0 | npath | loc | hb   | hd | hv  | he   | ht  | hi | hl  | hnd | hnt |
-+---------------------------+----+-----+------+-------+-------+-----+------+----+-----+------+-----+----+-----+-----+-----+
-| __construct               | 81 | 1   | 1    | 2     | 1     | 4   | 0.01 | 4  | 16  | 62   | 3   | 4  | 0.3 | 6   | 6   |
-| getFgTagStats             | 82 | 1   | 1    | 2     | 1     | 4   | 0.01 | 8  | 12  | 93   | 5   | 1  | 0.1 | 5   | 5   |
-| colorizeClassMetric       | 79 | 1   | 1    | 2     | 1     | 4   | 0.01 | 5  | 37  | 192  | 11  | 7  | 0.2 | 10  | 11  |
-| colorizeMethodMetric      | 79 | 1   | 1    | 2     | 1     | 4   | 0.01 | 5  | 37  | 192  | 11  | 7  | 0.2 | 10  | 11  |
-| colorize                  | 57 | 4   | 5    | 30    | 8     | 19  | 0.14 | 27 | 315 | 8517 | 473 | 12 | 0   | 32  | 63  |
-| renderTemplate            | 59 | 3   | 3    | 12    | 4     | 17  | 0.09 | 14 | 320 | 4379 | 243 | 23 | 0.1 | 25  | 69  |
-| updateFgTagStats          | 70 | 2   | 2    | 6     | 2     | 8   | 0.05 | 23 | 78  | 1813 | 101 | 3  | 0   | 13  | 21  |
-| parseConfig               | 73 | 1   | 1    | 2     | 1     | 16  | 0.03 | 7  | 96  | 660  | 37  | 14 | 0.1 | 13  | 26  |
-+---------------------------+----+-----+------+-------+-------+-----+------+----+-----+------+-----+----+-----+-----+-----+
++---------------------------+----+-----+------+------+-------+-------+-----+------+----+-----+------+-----+----+-----+-----+-----+
+| METHOD                    | mi | ccn | ccn2 | cogc | crap0 | npath | loc | hb   | hd | hv  | he   | ht  | hi | hl  | hnd | hnt |
++---------------------------+----+-----+------+------+-------+-------+-----+------+----+-----+------+-----+----+-----+-----+-----+
+| __construct               | 81 | 1   | 1    | -    | 2     | 1     | 4   | 0.01 | 4  | 16  | 62   | 3   | 4  | 0.3 | 6   | 6   |
+| getFgTagStats             | 82 | 1   | 1    | -    | 2     | 1     | 4   | 0.01 | 8  | 12  | 93   | 5   | 1  | 0.1 | 5   | 5   |
+| colorizeClassMetric       | 79 | 1   | 1    | -    | 2     | 1     | 4   | 0.01 | 5  | 37  | 192  | 11  | 7  | 0.2 | 10  | 11  |
+| colorizeMethodMetric      | 79 | 1   | 1    | -    | 2     | 1     | 4   | 0.01 | 5  | 37  | 192  | 11  | 7  | 0.2 | 10  | 11  |
+| colorize                  | 57 | 4   | 5    | -    | 30    | 8     | 19  | 0.14 | 27 | 315 | 8517 | 473 | 12 | 0   | 32  | 63  |
+| renderTemplate            | 59 | 3   | 3    | -    | 12    | 4     | 17  | 0.09 | 14 | 320 | 4379 | 243 | 23 | 0.1 | 25  | 69  |
+| updateFgTagStats          | 70 | 2   | 2    | -    | 6     | 2     | 8   | 0.05 | 23 | 78  | 1813 | 101 | 3  | 0   | 13  | 21  |
+| parseConfig               | 73 | 1   | 1    | -    | 2     | 1     | 16  | 0.03 | 7  | 96  | 660  | 37  | 14 | 0.1 | 13  | 26  |
++---------------------------+----+-----+------+------+-------+-------+-----+------+----+-----+------+-----+----+-----+-----+-----+
 
 +---------------------+--------+--------+--------+--------+--------+-----+-----+-----+-----+-----+------+------+-------+
 | PROJECT             | min mi | avg mi | max mi | std mi | med mi | noc | nom | noi | nof | nop | loc  | lloc | ncloc |
@@ -129,6 +129,7 @@ based on [PHP Mess Detector](https://phpmd.org/) (PHPMD) tool.
 | cbo    | [Coupling Between Objects](https://phpmd.org/rules/design.html#couplingbetweenobjects)                                                                                                                                           |         | 13    | 13    |        |
 | ccn    | [Cyclomatic Complexity Number](https://phpmd.org/rules/codesize.html#cyclomaticcomplexity)                                                                                                                                       |         |       |       | 10     |
 | ccn2   | [Extended Cyclomatic Complexity Number](https://stackoverflow.com/questions/27954015/cyclomatic-complexity-and-variants)                                                                                                         |         |       |       | 10     |
+| cogc   | [Cognitive Complexity](https://www.sonarsource.com/docs/CognitiveComplexity.pdf)                                                                                                                                                 |         |       |       | 15     |
 | cis    | [Class Interface Size](https://phpmd.org/rules/codesize.html#excessivepubliccount)                                                                                                                                               |         | 45    | 45    |        |
 | crap0  | [Change Risk Analysis and Predictions Index](https://www.artima.com/weblogs/viewpost.jsp?thread=210575) for 0% coverage                                                                                                          |         |       |       | 29     |
 | dit    | [Depth of Inheritance Tree](https://phpmd.org/rules/design.html#depthofinheritance)                                                                                                                                              |         | 6     |       |        |
@@ -162,6 +163,12 @@ based on [PHP Mess Detector](https://phpmd.org/) (PHPMD) tool.
 
 Note: ✓ — means there are no defined "red" color boundaries for this metric.
 
+The optional [andrey-tech/pdepend-cognitive-complexity-php](https://github.com/andrey-tech/pdepend-cognitive-complexity-php)
+extension adds `cogc` to `summary.xml`.
+The formatter displays a dash (`-`) when a method has no `cogc` attribute and `0` when its score is zero.
+If you already have a configuration file, copy the `cogc` block from the
+[default configuration](config/pdepend-summary-formatter.yml.dist) into `colorizer.metrics.method`.
+
 <a id="configuration-yaml-file"></a>
 ## Configuration YAML file
 
@@ -186,6 +193,7 @@ A white value means there are no defined color boundaries for this metric.
 
 Fragment of default configuration file:  
 ```yaml
+colorizer:
   metrics:
 
     # Metrics of class
@@ -195,7 +203,7 @@ Fragment of default configuration file:
       # https://phpmd.org/rules/design.html#couplingbetweenobjects
       # https://pdepend.org/documentation/software-metrics/coupling-between-objects.html
       cbo:
-        green: [ 0, 13 ],
+        green: [ 0, 13 ]
         red+bold: [ 14, null ]
 
     # Metrics of method
@@ -207,6 +215,14 @@ Fragment of default configuration file:
         green: [ 1, 7 ]
         yellow+bold: [ 8, 10 ]
         red+bold: [ 11, null ]
+
+      # Cognitive Complexity
+      # https://www.sonarsource.com/docs/CognitiveComplexity.pdf
+      # https://rules.sonarsource.com/php/RSPEC-3776/
+      cogc:
+        green: [ 0, 11 ]
+        yellow+bold: [ 12, 15 ]
+        red+bold: [ 16, null ]
 ```
 
 <a id="exit-codes"></a>

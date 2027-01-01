@@ -17,6 +17,7 @@ final class MethodMetrics
 
     public int $ccn;
     public int $ccn2;
+    public ?int $cogc;
     public int $npath;
     public float $mi;
     public int $loc;
@@ -47,11 +48,13 @@ final class MethodMetrics
         float $hl,
         int $hnd,
         int $hnt,
-        int $crap0
+        int $crap0,
+        ?int $cogc = null
     ) {
         $this->name = $name;
         $this->ccn = $ccn;
         $this->ccn2 = $ccn2;
+        $this->cogc = $cogc;
         $this->npath = $npath;
         $this->mi = $mi;
         $this->loc = $loc;

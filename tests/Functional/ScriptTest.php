@@ -13,8 +13,10 @@ namespace Test\Functional;
 
 use Symfony\Component\Process\Process;
 
+use function preg_replace;
 use function realpath;
 use function sprintf;
+use function substr_count;
 
 final class ScriptTest extends TestCase
 {
@@ -82,6 +84,26 @@ final class ScriptTest extends TestCase
 
         self::assertSame(0, $process->getExitCode());
         self::assertEmpty($process->getErrorOutput());
+    }
+
+    public function testMethodTablesShowDashForMissingCognitiveComplexity(): void
+    {
+        $process = $this->runProcess([
+            '--no-color',
+            sprintf('--config-file=%s', (string) realpath(self::CONFIG_FILE)),
+            $this->getDataFileAbsolutePath('summary-cogc.xml')
+        ]);
+
+        self::assertSame(3, $process->getExitCode());
+        self::assertEmpty($process->getErrorOutput());
+
+        $output = (string) preg_replace('/ +/', ' ', $process->getOutput());
+        self::assertSame(3, substr_count($output, '| cogc |'));
+        self::assertSame(3, substr_count($output, '| METHOD | mi | ccn | ccn2 | cogc | crap0 |'));
+        self::assertStringContainsString('| getName | 80 | 1 | 1 | 0 | 2 |', $output);
+        self::assertStringContainsString('| reset | 80 | 1 | 1 | - | 2 |', $output);
+        self::assertStringContainsString('| accept | 80 | 2 | 3 | 15 | 12 |', $output);
+        self::assertStringContainsString('| getId | 80 | 1 | 1 | - | 2 | 1 |', $output);
     }
 
     /**

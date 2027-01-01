@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metrics generated="2026-03-29T11:20:16" cogc="15">
+  <package name="Example" cogc="15">
+    <trait name="HasName" cogc="0">
+      <file name="HasName.php"/>
+      <method name="getName" mi="80" ccn="1" ccn2="1" cogc="0" npath="1"/>
+    </trait>
+    <class name="Filter" cogc="15">
+      <file name="Filter.php"/>
+      <method name="reset" mi="80" ccn="1" ccn2="1" npath="1"/>
+      <method name="accept" mi="80" ccn="2" ccn2="3" cogc="15" npath="3"/>
+    </class>
+    <class name="Item" cogc="0">
+      <file name="Item.php"/>
+      <method name="getId" mi="80" ccn="1" ccn2="1" npath="1"/>
+    </class>
+  </package>
+</metrics>
