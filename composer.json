@@ -1,9 +1,10 @@
 {
     "name": "andrey-tech/pdepend-summary-formatter-php",
-    "description": "Tool to show software code quality metrics, measured by PHP Depend, in console and CI/CD pipeline",
+    "description": "Formats PHP Depend summary.xml reports as color-coded tables and returns exit codes for CI pipelines",
     "keywords": [
-        "dev",
         "pdepend",
+        "code-quality",
+        "static-analysis",
         "metrics",
         "metrics-visualization",
         "cyclomatic-complexity",
@@ -13,7 +14,6 @@
         "console"
     ],
     "homepage": "https://github.com/andrey-tech/pdepend-summary-formatter-php",
-    "minimum-stability": "stable",
     "license": "MIT",
     "authors": [
         {
@@ -46,7 +46,8 @@
         "pdepend/pdepend": "<2.15"
     },
     "suggest": {
-        "andrey-tech/pdepend-cognitive-complexity-php": "Adds Cognitive Complexity (cogc) to the PHP Depend summary.xml report"
+        "andrey-tech/pdepend-cognitive-complexity-php": "Adds Cognitive Complexity (cogc) to the PHP Depend summary.xml report",
+        "pdepend/pdepend": "Generates summary.xml reports from PHP source code"
     },
     "config": {
         "sort-packages": true,
@@ -56,7 +57,7 @@
     },
     "autoload": {
         "psr-4": {
-            "AndreyTech\\": "src/AndreyTech"
+            "AndreyTech\\Pdepend\\Summary\\": "src/AndreyTech/Pdepend/Summary/"
         }
     },
     "autoload-dev": {
@@ -68,14 +69,20 @@
         "bin/pdepend-summary-formatter"
     ],
     "scripts": {
-        "lint": "phplint lint --configuration=phplint.yml.dist",
+        "lint": [
+            "@php -l bin/pdepend-summary-formatter",
+            "phplint lint --configuration=phplint.yml.dist"
+        ],
         "cs": "phpcs -s -p --report=full --standard=phpcs.xml.dist",
         "psalm": "psalm --long-progress --output-format=compact --config=psalm.xml.dist",
         "phpmd": [
-            "@php -r \"is_dir('var/cache') || mkdir('var/cache', 0777, true) || exit(1);\" --",
+            "@ensure-cache",
             "@php vendor/bin/phpmd analyze --ruleset phpmd.yml.dist --threads=1 --suffixes=php src"
         ],
-        "pdepend": "pdepend --summary-xml=.summary.xml --suffix=php --threads=1 --quiet src",
+        "pdepend": [
+            "@ensure-cache",
+            "@php vendor/bin/pdepend --summary-xml=var/summary.xml --suffix=php --threads=1 --quiet src"
+        ],
         "test": "phpunit --configuration=phpunit.xml.dist",
         "coverage": [
             "@putenv XDEBUG_MODE=coverage",
@@ -87,11 +94,13 @@
             "@php tools/infection/vendor/bin/infection --threads=4 --min-msi=100 --min-covered-msi=100 --show-mutations"
         ],
         "check": [
+            "@composer validate --strict",
             "@lint",
             "@cs",
             "@psalm",
             "@phpmd",
             "@test"
-        ]
+        ],
+        "ensure-cache": "@php -r \"is_dir('var/cache') || mkdir('var/cache', 0777, true) || exit(1);\" --"
     }
 }

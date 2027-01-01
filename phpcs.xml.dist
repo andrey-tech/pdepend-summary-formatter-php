@@ -6,8 +6,9 @@
 >
     <description>The coding standard for pdepend-summary-formatter.</description>
 
-    <file>bin/</file>
+    <file>bin/pdepend-summary-formatter</file>
     <file>src/</file>
+    <file>tests/</file>
 
     <arg name="basepath" value="."/>
     <arg name="colors"/>

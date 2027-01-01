@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 use AndreyTech\Pdepend\Summary\Formatter\Application;
 
-(static function() {
+(static function (): void {
     foreach ([ '/../../../', '/../vendor/' ] as $path) {
         $autoloadFile = __DIR__ . $path . 'autoload.php';
         if (is_file($autoloadFile)) {
@@ -30,6 +30,7 @@ use AndreyTech\Pdepend\Summary\Formatter\Application;
     {
         $application = new Application();
         $exitCode = $application->run();
+        // phpcs:ignore Generic.PHP.ForbiddenFunctions.Found -- Return the formatter status to the shell.
         exit($exitCode);
     }
 })();
