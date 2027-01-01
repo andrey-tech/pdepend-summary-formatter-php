@@ -1,11 +1,15 @@
-# Pdepend Summary Formatter
+# PDepend Summary Formatter
 
-![Pdepend Summary Formatter logo](./assets/pdepend-summary-formatter-logo.png)
+![PDepend Summary Formatter logo](./assets/pdepend-summary-formatter-logo.png)
 
-[![Latest Stable Version](https://poser.pugx.org/andrey-tech/pdepend-summary-formatter-php/v)](https://packagist.org/packages/andrey-tech/pdepend-summary-formatter-php)
-[![Total Downloads](https://poser.pugx.org/andrey-tech/pdepend-summary-formatter-php/downloads)](//packagist.org/packages/andrey-tech/pdepend-summary-formatter-php)
-[![PHP Version Require](https://poser.pugx.org/andrey-tech/pdepend-summary-formatter-php/require/php)](https://packagist.org/packages/andrey-tech/pdepend-summary-formatter-php)
-[![License](https://poser.pugx.org/andrey-tech/pdepend-summary-formatter-php/license)](https://packagist.org/packages/andrey-tech/pdepend-summary-formatter-php)
+[![Latest stable version](https://img.shields.io/packagist/v/andrey-tech/pdepend-summary-formatter-php.svg)](https://packagist.org/packages/andrey-tech/pdepend-summary-formatter-php)
+[![Total downloads](https://img.shields.io/packagist/dt/andrey-tech/pdepend-summary-formatter-php.svg)](https://packagist.org/packages/andrey-tech/pdepend-summary-formatter-php)
+[![PHP ^8.1](https://img.shields.io/badge/PHP-%5E8.1-777BB4.svg)](composer.json)
+[![PDepend ^3.1](https://img.shields.io/badge/PDepend-%5E3.1-5555AA.svg)](composer.json)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[![Tests](https://github.com/andrey-tech/pdepend-summary-formatter-php/actions/workflows/php.yml/badge.svg)](https://github.com/andrey-tech/pdepend-summary-formatter-php/actions/workflows/php.yml)
+[![Psalm level 1](https://img.shields.io/badge/Psalm-level%201-brightgreen.svg)](https://github.com/andrey-tech/pdepend-summary-formatter-php/blob/HEAD/psalm.xml.dist)
 
 Pdepend Summary Formatter is a tool to show software code quality metrics, measured by
 [PHP Depend (PDepend)](https://github.com/pdepend/pdepend),
