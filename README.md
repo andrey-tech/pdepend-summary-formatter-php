@@ -9,6 +9,7 @@
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [![Tests](https://github.com/andrey-tech/pdepend-summary-formatter-php/actions/workflows/php.yml/badge.svg)](https://github.com/andrey-tech/pdepend-summary-formatter-php/actions/workflows/php.yml)
+[![Line coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/andrey-tech/pdepend-summary-formatter-php/badges/coverage.json)](https://github.com/andrey-tech/pdepend-summary-formatter-php/actions/workflows/php.yml)
 [![Psalm level 1](https://img.shields.io/badge/Psalm-level%201-brightgreen.svg)](https://github.com/andrey-tech/pdepend-summary-formatter-php/blob/HEAD/psalm.xml.dist)
 
 Pdepend Summary Formatter is a tool to show software code quality metrics, measured by
@@ -22,6 +23,7 @@ in console for development and in CI/CD pipeline.
 - [Software metrics](#software-metrics)
 - [Configuration YAML file](#configuration-yaml-file)
 - [Exit codes](#exit-codes)
+- [Test coverage](#test-coverage)
 - [Authors and Maintainers](#authors-and-maintainers)
 - [License](#license)
 
@@ -220,6 +222,14 @@ Pdepend Summary Formatter tool currently defines four different exit codes:
 | 1    | This exit code indicates that an error/exception occurred which has interrupted tool during execution.                            |
 | 2    | This exit code means that tool has processed the summary file without the occurrence of an error/exception with "red" metrics.    |
 | 3    | This exit code means that tool has processed the summary file without the occurrence of an error/exception with "yellow" metrics. |
+
+<a id="test-coverage"></a>
+## Test coverage
+
+Run `composer coverage` with Xdebug installed. Use a non-root Linux user to run all filesystem permission tests.
+
+Open `var/tests/coverage/index.html` for line, branch and path coverage. The Cobertura report is in
+`var/tests/coverage.xml`. GitHub Actions requires 100% line and branch coverage on PHP 8.5.
 
 <a id="authors-and-maintainers"></a>
 ## Authors and Maintainers

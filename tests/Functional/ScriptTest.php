@@ -12,12 +12,25 @@ declare(strict_types=1);
 namespace Test\Functional;
 
 use PHPUnit\Framework\Attributes\TestWith;
+use PHPUnit\Runner\CodeCoverage;
+use RuntimeException;
+use SebastianBergmann\CodeCoverage\Data\RawCodeCoverageData;
 use Symfony\Component\Process\Process;
 
+use function bin2hex;
+use function file_get_contents;
+use function is_file;
+use function json_decode;
+use function mkdir;
 use function preg_replace;
+use function random_bytes;
 use function realpath;
+use function rmdir;
 use function sprintf;
 use function substr_count;
+use function sys_get_temp_dir;
+use function tempnam;
+use function unlink;
 
 final class ScriptTest extends TestCase
 {
@@ -142,19 +155,101 @@ final class ScriptTest extends TestCase
         );
     }
 
+    #[TestWith(['red'])]
+    #[TestWith(['yellow'])]
+    public function testIgnoreMetricsOnExit(string $color): void
+    {
+        $process = $this->runProcess([
+            '--config-file=' . self::CONFIG_FILE,
+            sprintf('--ignore-%s-metrics-on-exit', $color),
+            $this->getDataFileAbsolutePath(sprintf('summary-%s.xml', $color))
+        ]);
+
+        self::assertSame(0, $process->getExitCode());
+        self::assertStringContainsString('Exit code: 0', $process->getOutput());
+        self::assertEmpty($process->getErrorOutput());
+    }
+
+    public function testInitAndRenderUsingDefaultConfig(): void
+    {
+        $directory = sys_get_temp_dir() . '/pdepend-output-' . bin2hex(random_bytes(6));
+        mkdir($directory, 0700);
+        $config = $directory . '/pdepend-summary-formatter.yml.dist';
+        $output = $directory . '/summary.txt';
+
+        try {
+            $init = $this->runProcess(['--init'], $directory);
+            self::assertSame(0, $init->getExitCode());
+            self::assertFileEquals(self::CONFIG_FILE, $config);
+
+            $process = $this->runProcess([
+                '--output-file=summary.txt',
+                $this->getDataFileAbsolutePath('summary-red.xml')
+            ], $directory);
+
+            self::assertSame(2, $process->getExitCode());
+            self::assertEmpty($process->getErrorOutput());
+            self::assertStringContainsString(
+                $this->getDataFileContents('success-red.txt'),
+                (string) file_get_contents($output)
+            );
+        } finally {
+            foreach ([$config, $output] as $file) {
+                if (is_file($file)) {
+                    unlink($file);
+                }
+            }
+
+            rmdir($directory);
+        }
+    }
+
+    public function testOutputFileCannotBeADirectory(): void
+    {
+        $process = $this->runProcess([
+            '--no-color',
+            '--config-file=' . self::CONFIG_FILE,
+            '--output-file=' . __DIR__,
+            $this->getDataFileAbsolutePath('summary-empty.xml')
+        ]);
+
+        self::assertSame(1, $process->getExitCode());
+        self::assertStringContainsString('ERROR: Can not open output file', $process->getOutput());
+    }
+
     /**
      * @param list<string> $options
      */
-    private function runProcess(array $options = []): Process
+    private function runProcess(array $options = [], ?string $directory = null): Process
     {
+        $coverage = CodeCoverage::instance();
+        if (!$coverage->isActive()) {
+            $process = new Process([PHP_BINARY, self::SCRIPT_FILE, ...$options], $directory, timeout: 10);
+            $process->run();
+
+            return $process;
+        }
+
         $process = new Process([
-            'php',
+            PHP_BINARY,
+            '-d',
+            'auto_prepend_file=' . __DIR__ . '/../coverage.php',
             self::SCRIPT_FILE,
             ...$options
-        ]);
+        ], $directory, timeout: 10);
 
-        $process->setTimeout(10);
-        $process->run();
+        $file = tempnam(sys_get_temp_dir(), 'pdepend-coverage-');
+        if (false === $file) {
+            throw new RuntimeException('Cannot create a temporary coverage file.');
+        }
+
+        try {
+            $process->run(null, ['PDEPEND_COVERAGE_FILE' => $file]);
+            $data = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+            $coverage->codeCoverage()->append(RawCodeCoverageData::fromXdebugWithPathCoverage($data));
+        } finally {
+            unlink($file);
+        }
 
         return $process;
     }

@@ -57,14 +57,7 @@ final class Parser
 
     private function parsePackages(SimpleXMLElement $xml, ProjectMetrics $projectMetrics): void
     {
-        /** @var SimpleXMLElement|null $packages */
-        $packages = $xml->package;
-
-        if (null === $packages) {
-            return;
-        }
-
-        foreach ($packages as $package) {
+        foreach ($xml->package ?? [] as $package) {
             $packageMetrics = $this->buildPackageMetrics($package);
             $projectMetrics->addPackageMetrics($packageMetrics);
 
@@ -75,25 +68,11 @@ final class Parser
 
     private function parseClasses(SimpleXMLElement $package, PackageMetrics $packageMetrics): void
     {
-        /** @var SimpleXMLElement|null $classes */
-        $classes = $package->class;
-
-        if (null === $classes) {
-            return;
-        }
-
-        foreach ($classes as $class) {
+        foreach ($package->class ?? [] as $class) {
             $classMetrics = $this->buildClassMetrics($class);
             $packageMetrics->addClassMetrics($classMetrics);
 
-            /** @var SimpleXMLElement|null $methods */
-            $methods = $class->method;
-
-            if (null === $methods) {
-                continue;
-            }
-
-            foreach ($methods as $method) {
+            foreach ($class->method ?? [] as $method) {
                 $classMetrics->addMethodMetrics($this->buildMethodMetrics($method));
             }
         }
@@ -101,25 +80,11 @@ final class Parser
 
     private function parseTraits(SimpleXMLElement $package, PackageMetrics $packageMetrics): void
     {
-        /** @var SimpleXMLElement|null $traits */
-        $traits = $package->trait;
-
-        if (null === $traits) {
-            return;
-        }
-
-        foreach ($traits as $trait) {
+        foreach ($package->trait ?? [] as $trait) {
             $traitMetrics = $this->buildTraitMetrics($trait);
             $packageMetrics->addTraitMetrics($traitMetrics);
 
-            /** @var SimpleXMLElement|null $methods */
-            $methods = $trait->method;
-
-            if (null === $methods) {
-                continue;
-            }
-
-            foreach ($methods as $method) {
+            foreach ($trait->method ?? [] as $method) {
                 $traitMetrics->addMethodMetrics($this->buildMethodMetrics($method));
             }
         }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metrics generated="2026-03-29T11:20:16">
+  <package name="Empty"/>
+  <package name="Example">
+    <class name="Marker">
+      <file name="Marker.php"/>
+    </class>
+    <trait name="HasId">
+      <file name="HasId.php"/>
+    </trait>
+    <class name="Order">
+      <file name="Order.php"/>
+      <method name="calculateTotal" mi="66.5"/>
+    </class>
+    <trait name="HasName">
+      <file name="HasName.php"/>
+      <method name="getName" mi="92.5"/>
+    </trait>
+  </package>
+</metrics>

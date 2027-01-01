@@ -1,0 +1,26 @@
+<?php
+
+/**
+ * @author    andrey-tech
+ * @copyright 2026 andrey-tech
+ * @link      https://github.com/andrey-tech/
+ * @license   MIT
+ */
+
+declare(strict_types=1);
+
+namespace Test\Functional;
+
+use AndreyTech\Pdepend\Summary\Formatter\Colorizer;
+
+final class ColorizerTest extends TestCase
+{
+    public function testValueOutsideConfiguredRangesHasNoColor(): void
+    {
+        $config['colorizer']['metrics']['method']['cogc'] = ['red+bold' => [16, null]];
+        $colorizer = new Colorizer($config);
+
+        self::assertSame('15', $colorizer->colorizeMethodMetric('cogc', 15));
+        self::assertSame([], $colorizer->getFgTagStats());
+    }
+}

@@ -77,6 +77,10 @@
         ],
         "pdepend": "pdepend --summary-xml=.summary.xml --suffix=php --threads=1 --quiet src",
         "test": "phpunit --configuration=phpunit.xml.dist",
+        "coverage": [
+            "@putenv XDEBUG_MODE=coverage",
+            "@php -d auto_prepend_file=tests/coverage.php vendor/bin/phpunit --fail-on-warning --path-coverage --coverage-text --coverage-html=var/tests/coverage --coverage-cobertura=var/tests/coverage.xml"
+        ],
         "check": [
             "@lint",
             "@cs",
