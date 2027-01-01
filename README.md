@@ -8,13 +8,12 @@
 [![License](https://poser.pugx.org/andrey-tech/pdepend-summary-formatter-php/license)](https://packagist.org/packages/andrey-tech/pdepend-summary-formatter-php)
 
 Pdepend Summary Formatter is a tool to show software code quality metrics, measured by
-[PHP Depend](https://github.com/pdepend/pdepend) (pdepend),
+[PHP Depend (PDepend)](https://github.com/pdepend/pdepend),
 in console for development and in CI/CD pipeline.
 
 ## Table of contents
-<!-- MarkdownTOC levels="1,2,3,4,5,6" autoanchor="true" autolink="true" -->
-
 - [Installation](#installation)
+  - [Cognitive Complexity (optional)](#cognitive-complexity-optional)
 - [Command line options](#command-line-options)
 - [Software metrics](#software-metrics)
 - [Configuration YAML file](#configuration-yaml-file)
@@ -22,37 +21,34 @@ in console for development and in CI/CD pipeline.
 - [Authors and Maintainers](#authors-and-maintainers)
 - [License](#license)
 
-<!-- /MarkdownTOC -->
-
 <a id="installation"></a>
 ## Installation
-
-Pdepend Summary Formatter requires **PHP ^8.1**, the SimpleXML extension,
-[PHP Depend](https://github.com/pdepend/pdepend) and [Composer](https://getcomposer.org/).
 
 ```shell
 composer require --dev pdepend/pdepend
 composer require --dev andrey-tech/pdepend-summary-formatter-php
 ```
 
-Generate a default config file `pdepend-summary-formatter.yml.dist` in current working directory:
+Generate the default configuration file `pdepend-summary-formatter.yml.dist` in the current directory.
 
 ```shell
 ./vendor/bin/pdepend-summary-formatter --init
 ```
 
-Then run `PHP Depend` to scan your source PHP code in directory `src` and generate an XML report in file `summary.xml`:
+To include Cognitive Complexity, [enable the extension](#cognitive-complexity-optional) before generating the report.
+
+Scan the PHP files in `src`, display the results in the console and save a copy to `summary.txt`.
 
 ```shell
 ./vendor/bin/pdepend --summary-xml=summary.xml --suffix=php src
-```
-
-Then run Pdepend Summary Formatter tool to show code quality metrics,
-measured by PHP Depend, in console and to write results to specified text file `summary.txt`:
-
-```shell
 ./vendor/bin/pdepend-summary-formatter summary.xml --output-file=summary.txt
 ```
+
+<a id="cognitive-complexity-optional"></a>
+### Cognitive Complexity (optional)
+
+[Install and enable the extension](https://github.com/andrey-tech/pdepend-cognitive-complexity-php#installation)
+to add `cogc` to `summary.xml`. The method table shows `-` when the score is missing.
 
 <a id="command-line-options"></a>
 ## Command line options
@@ -70,14 +66,15 @@ The Pdepend Summary Formatter tool command line interface also accepts the follo
 - `--ignore-yellow-metrics-on-exit` — Will exit with a zero code, even "yellow" metrics exist.
 - `--no-color` — Disable colors in console.
 
-An example command line of Pdepend Summary Formatter tool and PHP Depend tool:
+This example scans `src` and `tests` and saves the XML and text reports in `var`.
 
 ```shell
+mkdir -p var
 ./vendor/bin/pdepend --summary-xml=./var/summary.xml --suffix=php src,tests
-./vendor/bin/pdepend-summary-formatter ./var/summary.xml --config-file=./pdepend-summary-formatter.yml --output-file=./var/summary.txt
+./vendor/bin/pdepend-summary-formatter ./var/summary.xml --output-file=./var/summary.txt
 ```
 
-An example of output text file `summary.txt`:
+The resulting `summary.txt` looks like this.
 
 ```text
 FILE: /app/src/AndreyTech/Pdepend/Summary/Formatter/Colorizer.php
@@ -89,14 +86,14 @@ FILE: /app/src/AndreyTech/Pdepend/Summary/Formatter/Colorizer.php
 +---------------------------+----+-----+------+------+-------+-------+-----+------+----+-----+------+-----+----+-----+-----+-----+
 | METHOD                    | mi | ccn | ccn2 | cogc | crap0 | npath | loc | hb   | hd | hv  | he   | ht  | hi | hl  | hnd | hnt |
 +---------------------------+----+-----+------+------+-------+-------+-----+------+----+-----+------+-----+----+-----+-----+-----+
-| __construct               | 81 | 1   | 1    | -    | 2     | 1     | 4   | 0.01 | 4  | 16  | 62   | 3   | 4  | 0.3 | 6   | 6   |
-| getFgTagStats             | 82 | 1   | 1    | -    | 2     | 1     | 4   | 0.01 | 8  | 12  | 93   | 5   | 1  | 0.1 | 5   | 5   |
-| colorizeClassMetric       | 79 | 1   | 1    | -    | 2     | 1     | 4   | 0.01 | 5  | 37  | 192  | 11  | 7  | 0.2 | 10  | 11  |
-| colorizeMethodMetric      | 79 | 1   | 1    | -    | 2     | 1     | 4   | 0.01 | 5  | 37  | 192  | 11  | 7  | 0.2 | 10  | 11  |
-| colorize                  | 57 | 4   | 5    | -    | 30    | 8     | 19  | 0.14 | 27 | 315 | 8517 | 473 | 12 | 0   | 32  | 63  |
-| renderTemplate            | 59 | 3   | 3    | -    | 12    | 4     | 17  | 0.09 | 14 | 320 | 4379 | 243 | 23 | 0.1 | 25  | 69  |
-| updateFgTagStats          | 70 | 2   | 2    | -    | 6     | 2     | 8   | 0.05 | 23 | 78  | 1813 | 101 | 3  | 0   | 13  | 21  |
-| parseConfig               | 73 | 1   | 1    | -    | 2     | 1     | 16  | 0.03 | 7  | 96  | 660  | 37  | 14 | 0.1 | 13  | 26  |
+| __construct               | 81 | 1   | 1    | 0    | 2     | 1     | 4   | 0.01 | 4  | 16  | 62   | 3   | 4  | 0.3 | 6   | 6   |
+| getFgTagStats             | 82 | 1   | 1    | 0    | 2     | 1     | 4   | 0.01 | 8  | 12  | 93   | 5   | 1  | 0.1 | 5   | 5   |
+| colorizeClassMetric       | 79 | 1   | 1    | 0    | 2     | 1     | 4   | 0.01 | 5  | 37  | 192  | 11  | 7  | 0.2 | 10  | 11  |
+| colorizeMethodMetric      | 79 | 1   | 1    | 0    | 2     | 1     | 4   | 0.01 | 5  | 37  | 192  | 11  | 7  | 0.2 | 10  | 11  |
+| colorize                  | 57 | 4   | 5    | 5    | 30    | 8     | 19  | 0.14 | 27 | 315 | 8517 | 473 | 12 | 0   | 32  | 63  |
+| renderTemplate            | 59 | 3   | 3    | 2    | 12    | 4     | 17  | 0.09 | 14 | 320 | 4379 | 243 | 23 | 0.1 | 25  | 69  |
+| updateFgTagStats          | 70 | 2   | 2    | 1    | 6     | 2     | 8   | 0.05 | 23 | 78  | 1813 | 101 | 3  | 0   | 13  | 21  |
+| parseConfig               | 73 | 1   | 1    | 0    | 2     | 1     | 16  | 0.03 | 7  | 96  | 660  | 37  | 14 | 0.1 | 13  | 26  |
 +---------------------------+----+-----+------+------+-------+-------+-----+------+----+-----+------+-----+----+-----+-----+-----+
 
 +---------------------+--------+--------+--------+--------+--------+-----+-----+-----+-----+-----+------+------+-------+
@@ -109,29 +106,24 @@ FILE: /app/src/AndreyTech/Pdepend/Summary/Formatter/Colorizer.php
 <a id="software-metrics"></a>
 ## Software metrics
 
-[PHP Depend](https://pdepend.org/) (pdepend) tool can generate a large set of [software metrics](https://pdepend.org/documentation/software-metrics/index.html)
-from a given code base. These values can be used to measure the quality of a software project 
-and they help to identify that parts of an application where a refactoring should be applied.
+The formatter displays a subset of [PHP Depend metrics](https://pdepend.org/documentation/software-metrics/index.html).
+The table shows which values appear in red with the [default configuration](config/pdepend-summary-formatter.yml.dist).
+A check mark (✓) means the metric is displayed without a red threshold. A blank cell means the metric is omitted.
 
-Pdepend Summary Formatter tool shows only the part of software metrics, measured by PHP Depend,
-and shows them in `green`, `yellow` and `red` colors in the console,
-according to boundaries for values, defined in configuration YAML file.
-
-This table shows a list of the software metrics by Pdepend Summary Formatter tool
-for entire project, classes, traits, methods. The table also shows 
-the default values for "red" boundaries of software metrics,
-based on [PHP Mess Detector](https://phpmd.org/) (PHPMD) tool.
+The formatter rounds Maintainability Index (MI) values before applying the color ranges.
+For `cogc`, scores of 0–11 are green, 12–15 are yellow and 16 or higher are red.
+For `crap0`, values of 30 or higher are yellow.
 
 | Metric | Description                                                                                                                                                                                                                      | Project | Class | Trait | Method |
 |--------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|-------|-------|--------|
-| avg mi | Average [Maintainability Index](https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-maintainability-index-range-and-meaning?view=vs-2022)                                                                   | 50      |       |       |        |
-| cbo    | [Coupling Between Objects](https://phpmd.org/rules/design.html#couplingbetweenobjects)                                                                                                                                           |         | 13    | 13    |        |
-| ccn    | [Cyclomatic Complexity Number](https://phpmd.org/rules/codesize.html#cyclomaticcomplexity)                                                                                                                                       |         |       |       | 10     |
-| ccn2   | [Extended Cyclomatic Complexity Number](https://stackoverflow.com/questions/27954015/cyclomatic-complexity-and-variants)                                                                                                         |         |       |       | 10     |
-| cogc   | [Cognitive Complexity](https://www.sonarsource.com/docs/CognitiveComplexity.pdf)                                                                                                                                                 |         |       |       | 15     |
-| cis    | [Class Interface Size](https://phpmd.org/rules/codesize.html#excessivepubliccount)                                                                                                                                               |         | 45    | 45    |        |
-| crap0  | [Change Risk Analysis and Predictions Index](https://www.artima.com/weblogs/viewpost.jsp?thread=210575) for 0% coverage                                                                                                          |         |       |       | 29     |
-| dit    | [Depth of Inheritance Tree](https://phpmd.org/rules/design.html#depthofinheritance)                                                                                                                                              |         | 6     |       |        |
+| avg mi | Average [Maintainability Index](https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-maintainability-index-range-and-meaning?view=vs-2022)                                                                   | 0–49    |       |       |        |
+| cbo    | [Coupling Between Objects](https://phpmd.org/rules/design.html#couplingbetweenobjects)                                                                                                                                           |         | ≥14   | ≥14   |        |
+| ccn    | [Cyclomatic Complexity Number](https://phpmd.org/rules/codesize.html#cyclomaticcomplexity)                                                                                                                                       |         |       |       | ≥11    |
+| ccn2   | [Extended Cyclomatic Complexity Number](https://stackoverflow.com/questions/27954015/cyclomatic-complexity-and-variants)                                                                                                         |         |       |       | ≥11    |
+| cogc   | [Cognitive Complexity](https://www.sonarsource.com/docs/CognitiveComplexity.pdf)                                                                                                                                                 |         |       |       | ≥16    |
+| cis    | [Class Interface Size](https://phpmd.org/rules/codesize.html#excessivepubliccount)                                                                                                                                               |         | ≥46   | ≥46   |        |
+| crap0  | [Change Risk Analysis and Predictions Index](https://www.artima.com/weblogs/viewpost.jsp?thread=210575) for 0% coverage                                                                                                          |         |       |       | ✓      |
+| dit    | [Depth of Inheritance Tree](https://phpmd.org/rules/design.html#depthofinheritance)                                                                                                                                              |         | ≥7    |       |        |
 | hb     | [Halstead Bugs](https://en.wikipedia.org/wiki/Halstead_complexity_measures)                                                                                                                                                      |         |       |       | ✓      |
 | hd     | [Halstead Difficulty](https://en.wikipedia.org/wiki/Halstead_complexity_measures)                                                                                                                                                |         |       |       | ✓      |
 | he     | [Halstead Effort](https://en.wikipedia.org/wiki/Halstead_complexity_measures)                                                                                                                                                    |         |       |       | ✓      |
@@ -142,42 +134,31 @@ based on [PHP Mess Detector](https://phpmd.org/) (PHPMD) tool.
 | ht     | [Halstead Programming Time](https://en.wikipedia.org/wiki/Halstead_complexity_measures)                                                                                                                                          |         |       |       | ✓      |
 | hv     | [Halstead Volume](https://en.wikipedia.org/wiki/Halstead_complexity_measures)                                                                                                                                                    |         |       |       | ✓      |
 | lloc   | Logical Lines Of Code                                                                                                                                                                                                            | ✓       |       |       |        |
-| loc    | [Lines Of Code](https://phpmd.org/rules/codesize.html#excessivemethodlength)                                                                                                                                                     |         | 1000  |       | 100    |
-| max mi | Maximum of [Maintainability Index](https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-maintainability-index-range-and-meaning?view=vs-2022)                                                                | 50      |       |       |        |
-| mi     | [Maintainability Index](https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-maintainability-index-range-and-meaning?view=vs-2022)                                                                           |         |       |       | 50     |
-| min mi | Minimum of [Maintainability Index](https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-maintainability-index-range-and-meaning?view=vs-2022)                                                                | 50      |       |       |        |
-| nocc   | [Number Of Child Classes](https://phpmd.org/rules/design.html#numberofchildren)                                                                                                                                                  |         | 15    |       |        |
+| loc    | [Lines Of Code](https://phpmd.org/rules/codesize.html#excessivemethodlength)                                                                                                                                                     | ✓       | ≥1001 |       | ≥101   |
+| max mi | Maximum of [Maintainability Index](https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-maintainability-index-range-and-meaning?view=vs-2022)                                                                | 0–49    |       |       |        |
+| mi     | [Maintainability Index](https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-maintainability-index-range-and-meaning?view=vs-2022)                                                                           |         |       |       | 0–49   |
+| min mi | Minimum of [Maintainability Index](https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-maintainability-index-range-and-meaning?view=vs-2022)                                                                | 0–49    |       |       |        |
+| nocc   | [Number Of Child Classes](https://phpmd.org/rules/design.html#numberofchildren)                                                                                                                                                  |         | ≥16   |       |        |
 | ncloc  | Non Comment Lines Of Code                                                                                                                                                                                                        | ✓       |       |       |        |
 | noc    | Number Of Classes                                                                                                                                                                                                                | ✓       |       |       |        |
 | nof    | Number Of Functions                                                                                                                                                                                                              | ✓       |       |       |        |
 | noi    | Number Of Interfaces                                                                                                                                                                                                             | ✓       |       |       |        |
-| nom    | [Number Of Methods](https://phpmd.org/rules/codesize.html#toomanymethods)                                                                                                                                                        |         | 25    |       |        |
-| npm    | [Number of Public Methods](https://phpmd.org/rules/codesize.html#toomanypublicmethods)                                                                                                                                           |         | 20    | 20    |        |
-| npath  | [NPath Complexity](https://phpmd.org/rules/codesize.html#npathcomplexity)                                                                                                                                                        |         |       |       | 200    |
+| nom    | [Number Of Methods](https://phpmd.org/rules/codesize.html#toomanymethods)                                                                                                                                                        | ✓       | ≥26   |       |        |
+| npm    | [Number of Public Methods](https://phpmd.org/rules/codesize.html#toomanypublicmethods)                                                                                                                                           |         | ≥21   | ≥21   |        |
+| npath  | [NPath Complexity](https://phpmd.org/rules/codesize.html#npathcomplexity)                                                                                                                                                        |         |       |       | ≥201   |
 | nop    | Number of Packages (namespaces)                                                                                                                                                                                                  | ✓       |       |       |        |
 | std mi | [Standard deviation](https://en.wikipedia.org/wiki/Standard_deviation) of [Maintainability Index](https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-maintainability-index-range-and-meaning?view=vs-2022) | ✓       |       |       |        |
-| med mi | [Median](https://en.wikipedia.org/wiki/Median) of [Maintainability Index](https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-maintainability-index-range-and-meaning?view=vs-2022)                         | ✓       |       |       |        |
-| vars   | [Number of Properties](https://phpmd.org/rules/codesize.html#toomanyfields)                                                                                                                                                      |         | 15    | 15    |        |
-| wmc    | [Weighted Method Count](https://phpmd.org/rules/codesize.html#excessiveclasscomplexity)                                                                                                                                          |         | 50    | 50    |        |
-
-Note: ✓ — means there are no defined "red" color boundaries for this metric.
-
-The optional [andrey-tech/pdepend-cognitive-complexity-php](https://github.com/andrey-tech/pdepend-cognitive-complexity-php)
-extension adds `cogc` to `summary.xml`.
-The formatter displays a dash (`-`) when a method has no `cogc` attribute and `0` when its score is zero.
-If you already have a configuration file, copy the `cogc` block from the
-[default configuration](config/pdepend-summary-formatter.yml.dist) into `colorizer.metrics.method`.
+| med mi | [Median](https://en.wikipedia.org/wiki/Median) of [Maintainability Index](https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-maintainability-index-range-and-meaning?view=vs-2022)                         | 0–49    |       |       |        |
+| vars   | [Number of Properties](https://phpmd.org/rules/codesize.html#toomanyfields)                                                                                                                                                      |         | ≥16   | ≥16   |        |
+| wmc    | [Weighted Method Count](https://phpmd.org/rules/codesize.html#excessiveclasscomplexity)                                                                                                                                          |         | ≥51   | ≥51   |        |
 
 <a id="configuration-yaml-file"></a>
 ## Configuration YAML file
 
-By default Pdepend Summary Formatter tool is looking for following configuration YAML files is current working directory:
-- `pdepend-summary-formatter.yml`,
-- `pdepend-summary-formatter.yml.dist`.
+The formatter looks for `pdepend-summary-formatter.yml` in the current directory first,
+then falls back to `pdepend-summary-formatter.yml.dist`. Use `--config-file` to select a different file.
 
-Configuration YAML file allows to set color boundaries for values of software metrics.
-
-Pdepend Summary Formatter tool currently defines three color boundaries:
+The default configuration uses three colors. Red takes precedence over yellow when determining the exit code.
 
 | Color    | Description | Exit code |
 |----------|-------------|-----------|

@@ -1,8 +1,11 @@
 * text=auto
 /assets/pdepend-summary-formatter-social.png export-ignore
 /.gitattributes                              export-ignore
+/.github                                     export-ignore
 /.gitignore                                  export-ignore
 /phpcs.xml.dist                              export-ignore
 /phplint.yml.dist                            export-ignore
 /phpmd.yml.dist                              export-ignore
+/phpunit.xml.dist                            export-ignore
 /psalm.xml.dist                              export-ignore
+/tests                                       export-ignore

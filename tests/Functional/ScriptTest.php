@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Test\Functional;
 
+use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Component\Process\Process;
 
 use function preg_replace;
@@ -104,6 +105,25 @@ final class ScriptTest extends TestCase
         self::assertStringContainsString('| reset | 80 | 1 | 1 | - | 2 |', $output);
         self::assertStringContainsString('| accept | 80 | 2 | 3 | 15 | 12 |', $output);
         self::assertStringContainsString('| getId | 80 | 1 | 1 | - | 2 | 1 |', $output);
+    }
+
+    #[TestWith([11, 0])]
+    #[TestWith([12, 3])]
+    #[TestWith([16, 2])]
+    public function testCognitiveComplexityThresholds(int $score, int $exitCode): void
+    {
+        $process = $this->runProcess([
+            '--no-color',
+            sprintf('--config-file=%s', (string) realpath(self::CONFIG_FILE)),
+            $this->getDataFileAbsolutePath(sprintf('summary-cogc-%d.xml', $score))
+        ]);
+
+        self::assertSame($exitCode, $process->getExitCode());
+        self::assertEmpty($process->getErrorOutput());
+        self::assertStringContainsString(
+            sprintf('| accept | 80 | 2 | 3 | %d | 12 |', $score),
+            (string) preg_replace('/ +/', ' ', $process->getOutput())
+        );
     }
 
     public function testProjectWithoutMethodsShowsDashesForMaintainability(): void

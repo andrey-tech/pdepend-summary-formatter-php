@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metrics generated="2026-03-29T11:20:16">
+  <package name="Example">
+    <class name="Filter">
+      <file name="Filter.php"/>
+      <method name="accept" mi="80" ccn="2" ccn2="3" cogc="16" npath="3"/>
+    </class>
+  </package>
+</metrics>

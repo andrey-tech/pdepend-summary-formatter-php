@@ -7,6 +7,7 @@
         "metrics",
         "metrics-visualization",
         "cyclomatic-complexity",
+        "cognitive-complexity",
         "halstead-complexity",
         "maintainability-index",
         "console"
