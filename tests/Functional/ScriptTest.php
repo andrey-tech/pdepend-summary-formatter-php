@@ -11,14 +11,19 @@ declare(strict_types=1);
 
 namespace Test\Functional;
 
+use AndreyTech\Pdepend\Summary\Formatter\Application;
+use Infection\StreamWrapper\IncludeInterceptor;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Runner\CodeCoverage;
+use PHPUnit\TextUI\Configuration\Registry;
 use RuntimeException;
 use SebastianBergmann\CodeCoverage\Data\RawCodeCoverageData;
 use Symfony\Component\Process\Process;
 
 use function bin2hex;
+use function class_exists;
 use function file_get_contents;
+use function ini_get;
 use function is_file;
 use function json_decode;
 use function mkdir;
@@ -37,14 +42,41 @@ final class ScriptTest extends TestCase
     private const SCRIPT_FILE = __DIR__ . '/../../bin/pdepend-summary-formatter';
     private const CONFIG_FILE = __DIR__ . '/../../config/pdepend-summary-formatter.yml.dist';
 
-    public function testSuccessRedNoColors(): void
+    #[TestWith([10.01225, 2_359_296, 'Exit code: 2, Time: 12 ms, Memory: 2 MiB'])]
+    #[TestWith([10.01275, 2_883_584, 'Exit code: 2, Time: 13 ms, Memory: 3 MiB'])]
+    public function testStatisticsRoundMillisecondsAndMebibytes(float $endTime, int $bytes, string $expected): void
     {
         $process = $this->runProcess([
             '--no-color',
-            sprintf('--config-file=%s', (string) realpath(self::CONFIG_FILE)),
+            '--config-file=' . self::CONFIG_FILE,
             $this->getDataFileAbsolutePath('summary-red.xml')
+        ], stats: [
+            'PDEPEND_TEST_END_TIME' => (string) $endTime,
+            'PDEPEND_TEST_PEAK_BYTES' => (string) $bytes,
         ]);
 
+        self::assertEmpty($process->getErrorOutput());
+        self::assertSame(2, $process->getExitCode());
+        self::assertStringEndsWith($expected . PHP_EOL, $process->getOutput());
+    }
+
+    public function testSuccessRedNoColors(): void
+    {
+        $summary = $this->getDataFileAbsolutePath('summary-red.xml');
+        $process = $this->runProcess([
+            '--no-color',
+            sprintf('--config-file=%s', (string) realpath(self::CONFIG_FILE)),
+            $summary
+        ]);
+
+        self::assertIsCallable([new Application(), 'doRun']);
+        self::assertStringStartsWith(
+            'Starting pdepend-summary-formatter...' . PHP_EOL .
+            sprintf('Parsing summary file "%s"...', $summary) . PHP_EOL .
+            'Rendering results to console...' . PHP_EOL . PHP_EOL,
+            $process->getOutput()
+        );
+        self::assertStringNotContainsString("\033[", $process->getOutput());
         self::assertStringContainsString(
             $this->getDataFileContents('success-red.txt'),
             $process->getOutput()
@@ -167,6 +199,7 @@ final class ScriptTest extends TestCase
 
         self::assertSame(0, $process->getExitCode());
         self::assertStringContainsString('Exit code: 0', $process->getOutput());
+        self::assertStringContainsString("\033[", $process->getOutput());
         self::assertEmpty($process->getErrorOutput());
     }
 
@@ -181,6 +214,11 @@ final class ScriptTest extends TestCase
             $init = $this->runProcess(['--init'], $directory);
             self::assertSame(0, $init->getExitCode());
             self::assertFileEquals(self::CONFIG_FILE, $config);
+            self::assertStringContainsString(
+                'Creating default config file "pdepend-summary-formatter.yml.dist" in current working directory...' .
+                PHP_EOL . 'Default config file created successfully.',
+                $init->getOutput()
+            );
 
             $process = $this->runProcess([
                 '--output-file=summary.txt',
@@ -189,6 +227,10 @@ final class ScriptTest extends TestCase
 
             self::assertSame(2, $process->getExitCode());
             self::assertEmpty($process->getErrorOutput());
+            self::assertStringContainsString(
+                'Rendering results to output file "summary.txt"...',
+                $process->getOutput()
+            );
             self::assertStringContainsString(
                 $this->getDataFileContents('success-red.txt'),
                 (string) file_get_contents($output)
@@ -219,24 +261,32 @@ final class ScriptTest extends TestCase
 
     /**
      * @param list<string> $options
+     * @param array<string, string> $stats
      */
-    private function runProcess(array $options = [], ?string $directory = null): Process
+    private function runProcess(array $options = [], ?string $directory = null, array $stats = []): Process
     {
         $coverage = CodeCoverage::instance();
+        $command = [PHP_BINARY];
+        if ($coverage->isActive()) {
+            $command[] = '-dauto_prepend_file=' . __DIR__ . '/../coverage.php';
+        } elseif (class_exists(IncludeInterceptor::class, false)) {
+            // Run the CLI with the same mutant as the PHPUnit process.
+            $command[] = '-dauto_prepend_file=' . Registry::get()->bootstrap();
+        }
+
+        if ([] === $stats) {
+            $command[] = self::SCRIPT_FILE;
+        } else {
+            $command[] = '-ddisable_functions=' . ini_get('disable_functions') . ',microtime,memory_get_peak_usage';
+            $command[] = $this->getDataFileAbsolutePath('stats.php');
+        }
+
+        $process = new Process([...$command, ...$options], $directory, $stats, timeout: 10);
         if (!$coverage->isActive()) {
-            $process = new Process([PHP_BINARY, self::SCRIPT_FILE, ...$options], $directory, timeout: 10);
             $process->run();
 
             return $process;
         }
-
-        $process = new Process([
-            PHP_BINARY,
-            '-d',
-            'auto_prepend_file=' . __DIR__ . '/../coverage.php',
-            self::SCRIPT_FILE,
-            ...$options
-        ], $directory, timeout: 10);
 
         $file = tempnam(sys_get_temp_dir(), 'pdepend-coverage-');
         if (false === $file) {

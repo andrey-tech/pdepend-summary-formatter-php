@@ -9,3 +9,5 @@
 /phpunit.xml.dist                            export-ignore
 /psalm.xml.dist                              export-ignore
 /tests                                       export-ignore
+/infection.json5                             export-ignore
+/tools                                       export-ignore

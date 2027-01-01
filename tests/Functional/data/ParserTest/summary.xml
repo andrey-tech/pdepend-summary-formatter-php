@@ -10,7 +10,7 @@
     </trait>
     <class name="Order">
       <file name="Order.php"/>
-      <method name="calculateTotal" mi="66.5"/>
+      <method name="calculateTotal" mi="66.5" ccn2="10"/>
     </class>
     <trait name="HasName">
       <file name="HasName.php"/>

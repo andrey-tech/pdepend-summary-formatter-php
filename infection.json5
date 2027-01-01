@@ -1,0 +1,45 @@
+{
+    "$schema": "tools/infection/vendor/infection/infection/resources/schema.json",
+    "source": {"directories": ["src"]},
+    "phpUnit": {"customPath": "vendor/bin/phpunit"},
+    "timeoutsAsEscaped": true,
+    "mutators": {
+        "@default": true,
+        // Symfony VALUE_NONE flags already return booleans.
+        "CastBool": {
+            "ignoreSourceCodeByRegex": [
+                "\\Q$noColor = (bool) $this->argvInput->getOption('no-color');\\E",
+                "\\Q$isInit = (bool) $this->argvInput->getOption('init');\\E"
+            ]
+        },
+        // The floating-point operands already promote these values to floats.
+        "CastFloat": {
+            "ignoreSourceCodeByRegex": [
+                "\\Q$complexityFloat = (float) $complexity;\\E",
+                "\\Q$coverageFraction = (float) $coverage / 100.0;\\E",
+                "\\Q$this->avg = $sum / (float) $this->total;\\E",
+                "\\Q$this->std = sqrt($variance / (float) $this->total);\\E",
+                "\\Q$memoryUsage = (int) round((float) memory_get_peak_usage(true) / 1024.0 / 1024.0);\\E"
+            ]
+        },
+        // floor() produces an integral index and %u converts rounded values to integers.
+        "CastInt": {
+            "ignoreSourceCodeByRegex": [
+                "\\Q$middle = (int) floor($this->total / 2);\\E",
+                "\\Q$deltaTime = (int) round(1000.0 * (microtime(true) - $startTime));\\E",
+                "\\Q$memoryUsage = (int) round((float) memory_get_peak_usage(true) / 1024.0 / 1024.0);\\E"
+            ]
+        },
+        // Both 0 and -1 fail the positive count check for a missing color.
+        "DecrementInteger": {
+            "ignoreSourceCodeByRegex": [
+                "\\Q$statsRed = $stats['red'] ?? 0;\\E",
+                "\\Q$statsYellow = $stats['yellow'] ?? 0;\\E"
+            ]
+        }
+    },
+    "logs": {
+        "text": "var/infection.log",
+        "json": "var/infection.json"
+    }
+}

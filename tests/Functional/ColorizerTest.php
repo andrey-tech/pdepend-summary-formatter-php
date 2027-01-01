@@ -15,6 +15,15 @@ use AndreyTech\Pdepend\Summary\Formatter\Colorizer;
 
 final class ColorizerTest extends TestCase
 {
+    public function testColorAndStyleApplyAtTheLowerBound(): void
+    {
+        $config['colorizer']['metrics']['method']['cogc'] = ['red+bold' => [16, null]];
+        $colorizer = new Colorizer($config);
+
+        self::assertSame('<fg=red;options=bold>16</>', $colorizer->colorizeMethodMetric('cogc', 16));
+        self::assertSame(['red' => 1], $colorizer->getFgTagStats());
+    }
+
     public function testValueOutsideConfiguredRangesHasNoColor(): void
     {
         $config['colorizer']['metrics']['method']['cogc'] = ['red+bold' => [16, null]];

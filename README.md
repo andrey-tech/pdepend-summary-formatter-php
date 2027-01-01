@@ -10,9 +10,10 @@
 
 [![Tests](https://github.com/andrey-tech/pdepend-summary-formatter-php/actions/workflows/php.yml/badge.svg)](https://github.com/andrey-tech/pdepend-summary-formatter-php/actions/workflows/php.yml)
 [![Line coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/andrey-tech/pdepend-summary-formatter-php/badges/coverage.json)](https://github.com/andrey-tech/pdepend-summary-formatter-php/actions/workflows/php.yml)
+[![Mutation score indicator (MSI)](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/andrey-tech/pdepend-summary-formatter-php/badges/msi.json)](https://github.com/andrey-tech/pdepend-summary-formatter-php/actions/workflows/php.yml)
 [![Psalm level 1](https://img.shields.io/badge/Psalm-level%201-brightgreen.svg)](https://github.com/andrey-tech/pdepend-summary-formatter-php/blob/HEAD/psalm.xml.dist)
 
-Pdepend Summary Formatter is a tool to show software code quality metrics, measured by
+PDepend Summary Formatter is a tool to show software code quality metrics, measured by
 [PHP Depend (PDepend)](https://github.com/pdepend/pdepend),
 in console for development and in CI/CD pipeline.
 
@@ -24,6 +25,7 @@ in console for development and in CI/CD pipeline.
 - [Configuration YAML file](#configuration-yaml-file)
 - [Exit codes](#exit-codes)
 - [Test coverage](#test-coverage)
+- [Mutation testing](#mutation-testing)
 - [Authors and Maintainers](#authors-and-maintainers)
 - [License](#license)
 
@@ -63,7 +65,7 @@ to add `cogc` to `summary.xml`. The method table shows `-` when the score is mis
 ./vendor/bin/pdepend-summary-formatter <path to pdepend file summary.xml>
 ```
 
-The Pdepend Summary Formatter tool command line interface also accepts the following optional arguments:
+The PDepend Summary Formatter tool command line interface also accepts the following optional arguments:
 
 - `--init` — Will generate a default config file `pdepend-summary-formatter.yml.dist` in current working directory.
 - `--output-file=` — Write results also to the specified text file.
@@ -83,30 +85,30 @@ mkdir -p var
 The resulting `summary.txt` looks like this.
 
 ```text
-FILE: /app/src/AndreyTech/Pdepend/Summary/Formatter/Colorizer.php
+FILE: /app/src/Service/Order.php
 +---------------------------+-----+-----+-----+-----+-----+-----+------+-----+------+
 | CLASS                     | wmc | cbo | loc | cis | nom | npm | vars | dit | nocc |
 +---------------------------+-----+-----+-----+-----+-----+-----+------+-----+------+
-| Colorizer                 | 15  | 0   | 117 | 4   | 8   | 4   | 3    | 0   | 0    |
+| Order                     | 52  | 5   | 362 | 6   | 8   | 6   | 4    | 0   | 0    |
 +---------------------------+-----+-----+-----+-----+-----+-----+------+-----+------+
-+---------------------------+----+-----+------+------+-------+-------+-----+------+----+-----+------+-----+----+-----+-----+-----+
-| METHOD                    | mi | ccn | ccn2 | cogc | crap0 | npath | loc | hb   | hd | hv  | he   | ht  | hi | hl  | hnd | hnt |
-+---------------------------+----+-----+------+------+-------+-------+-----+------+----+-----+------+-----+----+-----+-----+-----+
-| __construct               | 81 | 1   | 1    | 0    | 2     | 1     | 4   | 0.01 | 4  | 16  | 62   | 3   | 4  | 0.3 | 6   | 6   |
-| getFgTagStats             | 82 | 1   | 1    | 0    | 2     | 1     | 4   | 0.01 | 8  | 12  | 93   | 5   | 1  | 0.1 | 5   | 5   |
-| colorizeClassMetric       | 79 | 1   | 1    | 0    | 2     | 1     | 4   | 0.01 | 5  | 37  | 192  | 11  | 7  | 0.2 | 10  | 11  |
-| colorizeMethodMetric      | 79 | 1   | 1    | 0    | 2     | 1     | 4   | 0.01 | 5  | 37  | 192  | 11  | 7  | 0.2 | 10  | 11  |
-| colorize                  | 57 | 4   | 5    | 5    | 30    | 8     | 19  | 0.14 | 27 | 315 | 8517 | 473 | 12 | 0   | 32  | 63  |
-| renderTemplate            | 59 | 3   | 3    | 2    | 12    | 4     | 17  | 0.09 | 14 | 320 | 4379 | 243 | 23 | 0.1 | 25  | 69  |
-| updateFgTagStats          | 70 | 2   | 2    | 1    | 6     | 2     | 8   | 0.05 | 23 | 78  | 1813 | 101 | 3  | 0   | 13  | 21  |
-| parseConfig               | 73 | 1   | 1    | 0    | 2     | 1     | 16  | 0.03 | 7  | 96  | 660  | 37  | 14 | 0.1 | 13  | 26  |
-+---------------------------+----+-----+------+------+-------+-------+-----+------+----+-----+------+-----+----+-----+-----+-----+
++---------------------------+----+-----+------+------+-------+-------+-----+------+----+------+-------+------+----+-----+-----+-----+
+| METHOD                    | mi | ccn | ccn2 | cogc | crap0 | npath | loc | hb   | hd | hv   | he    | ht   | hi | hl  | hnd | hnt |
++---------------------------+----+-----+------+------+-------+-------+-----+------+----+------+-------+------+----+-----+-----+-----+
+| __construct               | 85 | 1   | 1    | 0    | 2     | 1     | 5   | 0.01 | 3  | 52   | 173   | 10   | 16 | 0.3 | 11  | 15  |
+| findById                  | 78 | 2   | 2    | 1    | 6     | 2     | 9   | 0.03 | 6  | 116  | 722   | 40   | 19 | 0.2 | 16  | 29  |
+| addItem                   | 68 | 4   | 5    | 6    | 30    | 8     | 23  | 0.1  | 16 | 323  | 5173  | 287  | 20 | 0.1 | 27  | 68  |
+| applyDiscount             | 56 | 8   | 9    | 12   | 90    | 72    | 42  | 0.22 | 26 | 641  | 16843 | 936  | 24 | 0   | 37  | 123 |
+| calculateTotal            | 65 | 4   | 4    | 5    | 20    | 6     | 18  | 0.06 | 9  | 245  | 2300  | 128  | 26 | 0.1 | 28  | 51  |
+| validateOrder             | 48 | 10  | 12   | 16   | 156   | 256   | 64  | 0.3  | 30 | 901  | 27387 | 1521 | 30 | 0   | 43  | 166 |
+| calculateShipping         | 53 | 9   | 10   | 15   | 110   | 120   | 51  | 0.2  | 23 | 641  | 14431 | 802  | 28 | 0   | 37  | 123 |
+| placeOrder                | 38 | 14  | 17   | 24   | 306   | 576   | 112 | 0.62 | 50 | 1611 | 80234 | 4457 | 32 | 0   | 58  | 275 |
++---------------------------+----+-----+------+------+-------+-------+-----+------+----+------+-------+------+----+-----+-----+-----+
 
-+---------------------+--------+--------+--------+--------+--------+-----+-----+-----+-----+-----+------+------+-------+
-| PROJECT             | min mi | avg mi | max mi | std mi | med mi | noc | nom | noi | nof | nop | loc  | lloc | ncloc |
-+---------------------+--------+--------+--------+--------+--------+-----+-----+-----+-----+-----+------+------+-------+
-| 2026-03-29T05:30:57 | 57     | 72     | 82     | 9      | 76     | 11  | 80  | 0   | 0   | 3   | 1486 | 559  | 1353  |
-+---------------------+--------+--------+--------+--------+--------+-----+-----+-----+-----+-----+------+------+-------+
++---------------------+--------+--------+--------+--------+--------+-----+-----+-----+-----+-----+-----+------+-------+
+| PROJECT             | min mi | avg mi | max mi | std mi | med mi | noc | nom | noi | nof | nop | loc | lloc | ncloc |
++---------------------+--------+--------+--------+--------+--------+-----+-----+-----+-----+-----+-----+------+-------+
+| 2026-03-29T11:20:16 | 38     | 61     | 85     | 15     | 61     | 1   | 8   | 0   | 0   | 1   | 372 | 155  | 336   |
++---------------------+--------+--------+--------+--------+--------+-----+-----+-----+-----+-----+-----+------+-------+
 ```
 
 <a id="software-metrics"></a>
@@ -214,7 +216,7 @@ colorizer:
 <a id="exit-codes"></a>
 ## Exit codes
 
-Pdepend Summary Formatter tool currently defines four different exit codes:
+PDepend Summary Formatter tool currently defines four different exit codes:
 
 | Code | Description                                                                                                                       |
 |------|-----------------------------------------------------------------------------------------------------------------------------------|
@@ -223,18 +225,10 @@ Pdepend Summary Formatter tool currently defines four different exit codes:
 | 2    | This exit code means that tool has processed the summary file without the occurrence of an error/exception with "red" metrics.    |
 | 3    | This exit code means that tool has processed the summary file without the occurrence of an error/exception with "yellow" metrics. |
 
-<a id="test-coverage"></a>
-## Test coverage
-
-Run `composer coverage` with Xdebug installed. Use a non-root Linux user to run all filesystem permission tests.
-
-Open `var/tests/coverage/index.html` for line, branch and path coverage. The Cobertura report is in
-`var/tests/coverage.xml`. GitHub Actions requires 100% line and branch coverage on PHP 8.5.
-
 <a id="authors-and-maintainers"></a>
 ## Authors and Maintainers
 
-The author and maintainer of Pdepend Summary Formatter tool is [andrey-tech](https://github.com/andrey-tech).
+The author and maintainer of PDepend Summary Formatter tool is [andrey-tech](https://github.com/andrey-tech).
 
 <a id="license"></a>
 ## License

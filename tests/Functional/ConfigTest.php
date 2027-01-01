@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Test\Functional;
 
 use AndreyTech\Pdepend\Summary\Formatter\Config;
+use Infection\StreamWrapper\IncludeInterceptor;
 use PHPUnit\Framework\Attributes\TestWith;
 use RuntimeException;
 use Symfony\Component\Console\Output\ConsoleOutput;
@@ -19,6 +20,7 @@ use Symfony\Component\Console\Output\ConsoleOutput;
 use function bin2hex;
 use function chdir;
 use function chmod;
+use function class_exists;
 use function file_put_contents;
 use function getcwd;
 use function is_dir;
@@ -99,8 +101,19 @@ final class ConfigTest extends TestCase
 
     public function testMissingConfigFile(): void
     {
-        $this->expectConfigError('Can not find config file in current working directory.');
+        $this->expectConfigError(
+            'Can not find config file in current working directory. ' .
+            'Please, use option --init or --config-file=<path to config file>.'
+        );
         $this->config()->handleOptionConfigFile();
+    }
+
+    public function testEmptyConfigHasNoRules(): void
+    {
+        touch(self::CONFIG);
+        $config = $this->config();
+        $config->parseConfigFile(self::CONFIG);
+        self::assertSame([], $config->getConfiguration());
     }
 
     #[TestWith([self::SUMMARY, 'Can not read summary file'])]
@@ -113,11 +126,25 @@ final class ConfigTest extends TestCase
             self::markTestSkipped('The current user can read files without read permissions.');
         }
 
-        $this->expectConfigError($message);
-        if (self::SUMMARY === $file) {
-            $this->config($file)->handleArgumentSummaryFile();
-        } else {
-            $this->config()->handleOptionConfigFile();
+        $config = $this->config($file);
+        // Load the mutant first. Infection's file wrapper hides unreadable files from is_file().
+        $intercepted = class_exists(IncludeInterceptor::class, false);
+        if ($intercepted) {
+            IncludeInterceptor::disable();
+        }
+
+        try {
+            $this->expectConfigError($message);
+            if (self::SUMMARY === $file) {
+                $config->handleArgumentSummaryFile();
+            } else {
+                $config->handleOptionConfigFile();
+            }
+        } finally {
+            chmod($file, 0600);
+            if ($intercepted) {
+                IncludeInterceptor::enable();
+            }
         }
     }
 

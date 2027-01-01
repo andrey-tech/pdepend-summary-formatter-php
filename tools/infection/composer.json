@@ -1,0 +1,14 @@
+{
+    "name": "andrey-tech/pdepend-summary-formatter-infection",
+    "description": "Mutation testing for PDepend Summary Formatter",
+    "license": "MIT",
+    "require": {
+        "infection/infection": "~0.35.14"
+    },
+    "config": {
+        "allow-plugins": {
+            "infection/extension-installer": true
+        },
+        "sort-packages": true
+    }
+}

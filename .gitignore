@@ -2,3 +2,5 @@
 /vendor/
 /var/
 /composer.lock
+/tools/*/composer.lock
+/tools/*/vendor/

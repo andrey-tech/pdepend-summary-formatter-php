@@ -4,4 +4,5 @@ cache-adapter: never
 cache-dir: var/phplint
 exclude:
     - vendor
+    - tools
     - var

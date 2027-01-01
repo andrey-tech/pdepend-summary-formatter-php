@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metrics generated="2026-03-29T11:20:16" noc="1" nom="2">
+  <package name="Example">
+    <trait name="HasId" wmc="1" cbo="2" cis="3" npm="4" vars="5">
+      <file name="HasId.php"/>
+      <method name="getId" mi="10.25" ccn="1" ccn2="1" hd="8.75"/>
+    </trait>
+    <class name="Order">
+      <file name="Order.php"/>
+      <method name="create" mi="20.8" ccn="1" ccn2="1"/>
+    </class>
+  </package>
+</metrics>
